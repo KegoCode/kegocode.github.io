@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KegoCode: las herramientas que construyo para mí</title>
+<meta name="description" content="Un Arch Linux propio, una pantalla de inicio para Android, un control de gastos, un asistente y el escritorio que uso todos los días.">
+<meta name="theme-color" content="#0b0e14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="KegoCode">
+<meta property="og:description" content="Las herramientas que construyo para usar todos los días.">
+<meta property="og:url" content="https://kegocode.github.io/portafolio/">
+<meta property="og:image" content="https://kegocode.github.io/portafolio/img/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KegoCode, con su menú de proyectos: dotfiles, karch, ktile, kash y kbot">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kegocode.github.io/portafolio/">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="letra/caskaydia-light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="letra/caskaydia-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+<script type="module" src="menu.js"></script>
+</head>
+<body>
+
+<header class="portada" id="inicio">
+  <svg class="fondo-k trazo" viewBox="0 0 160 200" aria-hidden="true"><path d="M15 15V185M145 15 72 100 145 185"/></svg>
+  <div class="marca">
+    <svg class="trazo" viewBox="0 0 360 200" aria-hidden="true">
+      <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="200"><stop stop-color="#33ccff"/><stop offset="1" stop-color="#00ff99"/></linearGradient></defs>
+      <path stroke="url(#g)" d="M15 15V185M145 15 72 100 145 185M224 15 192 185M272 15 345 100 272 185"/>
+    </svg>
+    <h1>KegoCode</h1>
+  </div>
+  <p class="lema">Soy Kevin. Construyo las herramientas que uso todos los días.</p>
+  <p class="pregunta">¿qué abrimos?</p>
+  <nav class="menu" aria-label="Proyectos">
+    <ul>
+      <li><a href="#dotfiles"><strong>dotfiles</strong> <span>Mi escritorio de Linux</span> <small>código abierto</small></a></li>
+      <li><a href="#karch"><strong>karch</strong> <span>Mi propio Arch Linux, al lado de Windows</span></a></li>
+      <li><a href="#ktile"><strong>ktile</strong> <span>La pantalla de inicio de mi Android, en un archivo Lua</span></a></li>
+      <li><a href="#kash"><strong>kash</strong> <span>Mis gastos, sin cuentas ni internet</span></a></li>
+      <li><a href="#kbot"><strong>kbot</strong> <span>Un asistente que lee mis notas</span></a></li>
+    </ul>
+  </nav>
+  <p class="teclas">↑↓ elegir &nbsp; enter abrir</p>
+</header>
+
+<nav class="barra" aria-label="Secciones">
+  <ul>
+    <li><a href="#inicio" aria-label="Inicio"><svg class="trazo" viewBox="0 0 160 200" aria-hidden="true"><path stroke="url(#g)" d="M15 15V185M145 15 72 100 145 185"/></svg></a></li>
+    <li><a href="#dotfiles">dotfiles</a></li>
+    <li><a href="#karch">karch</a></li>
+    <li><a href="#ktile">ktile</a></li>
+    <li><a href="#kash">kash</a></li>
+    <li><a href="#kbot">kbot</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section class="proyecto" id="dotfiles">
+  <header>
+    <h2>dotfiles</h2>
+    <p class="resumen">El escritorio que uso en Linux, con un instalador para que lo pruebes en el tuyo.</p>
+  </header>
+  <figure>
+    <div class="mosaico">
+      <a class="ventana" href="img/escritorio.webp"><img src="img/escritorio.webp" srcset="img/escritorio-960.webp 960w, img/escritorio.webp 1920w" sizes="(min-width: 78rem) 740px, (min-width: 48rem) 62vw, 94vw" width="1920" height="1080" loading="lazy" alt="Escritorio en mosaico: a la izquierda, el resumen del sistema con la K; a la derecha, una terminal vacía y el monitor btop"></a>
+      <a class="ventana" href="img/lanzador.webp"><img src="img/lanzador-960.webp" width="960" height="540" loading="lazy" alt="Lanzador de programas abierto en el centro y dos notificaciones arriba a la derecha"></a>
+      <a class="ventana" href="img/bloqueo.webp"><img src="img/bloqueo-960.webp" width="960" height="540" loading="lazy" alt="Pantalla de bloqueo con la K, el campo de la contraseña y la hora"></a>
+    </div>
+    <figcaption>El escritorio, el lanzador y la pantalla de bloqueo. Toca una captura para verla completa.</figcaption>
+  </figure>
+  <div class="dos">
+    <div class="texto c5">
+      <p>Hyprland, la barra, el lanzador, la terminal y Neovim, con los mismos colores y con atajos al estilo de Qtile. Nació en karch, pero funciona en cualquier Arch con Hyprland 0.57 o posterior.</p>
+      <p>El instalador guarda lo que ya tenías y sabe devolverlo.</p>
+      <p><a href="https://github.com/KegoCode/dotfiles">Ver dotfiles en GitHub</a></p>
+    </div>
+    <pre class="c7" tabindex="0" role="region" aria-label="Comandos para instalar dotfiles"><code>git clone https://github.com/KegoCode/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+
+<span class="c"># Mira qué haría, sin cambiar nada</span>
+./instalar.sh --ver
+
+<span class="c"># Instala la configuración</span>
+./instalar.sh
+
+<span class="c"># Vuelve a lo que había antes</span>
+./instalar.sh --deshacer</code></pre>
+  </div>
+</section>
+
+<section class="proyecto" id="karch">
+  <header>
+    <h2>karch</h2>
+    <p class="resumen">Mi propio Arch Linux. Arranca desde un USB y se instala en el espacio libre del disco, sin tocar Windows.</p>
+  </header>
+  <div class="dos">
+    <figure class="c7">
+      <a class="ventana" href="img/menu-de-arranque.webp"><img src="img/menu-de-arranque.webp" srcset="img/menu-de-arranque-640.webp 640w, img/menu-de-arranque.webp 1280w" sizes="(min-width: 78rem) 640px, (min-width: 48rem) 55vw, 94vw" width="1280" height="800" loading="lazy" alt="Menú de arranque con la pregunta «¿qué arrancamos?» y las opciones karch Linux, Windows y karch snapshots"></a>
+      <figcaption>El menú de arranque. De aquí sale la portada de esta página.</figcaption>
+    </figure>
+    <div class="texto c5">
+      <p>Por dentro es Arch, con sus repositorios y el AUR. Lo mío es el instalador, que deja listos el escritorio, los lenguajes y las copias del sistema, y el aspecto, igual desde el arranque hasta la terminal.</p>
+      <p>Una orden lo mantiene al día y otra lo devuelve a un punto anterior si algo sale mal.</p>
+    </div>
+  </div>
+  <div class="dos">
+    <div class="texto c5">
+      <h3>¿Y si daña Windows?</h3>
+      <p>Para no averiguarlo en mi portátil, una prueba automática instala karch en un computador virtual y revisa el resultado.</p>
+    </div>
+    <ol class="pasos c7" role="list">
+      <li>Prepara un disco con un Windows simulado y espacio libre.</li>
+      <li>Instala karch ahí, sin que nadie toque una tecla.</li>
+      <li>Compara las particiones de Windows: tienen que ser idénticas a las de antes.</li>
+      <li>Enciende karch, revisa sus servicios y entra al escritorio.</li>
+      <li>Le quita el arranque a propósito y comprueba que se puede reparar.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="proyecto" id="ktile">
+  <header>
+    <h2>ktile</h2>
+    <p class="resumen">Una pantalla de inicio para Android que se arma escribiendo, al estilo de qtile.</p>
+  </header>
+  <div class="dos">
+    <figure class="c7">
+<pre tabindex="0" role="region" aria-label="Archivo config.lua de ktile"><code>return {
+  theme = {
+    accent = <span class="s">"#33ccff"</span>, accent2 = <span class="s">"#00ff99"</span>,
+    font = <span class="s">"cascadia"</span>, title_prefix = <span class="s">"/"</span>,
+  },
+  groups = {
+    { name = <span class="s">"1"</span>, layout = <span class="s">"stack"</span>, panes = {
+      { type = <span class="s">"clock"</span>, format = <span class="s">"%H:%M"</span>, subformat = <span class="s">"%A %d de %B"</span>,
+        align = <span class="s">"left"</span>, thin = true, frame = false },
+      { type = <span class="s">"tasks"</span>, title = <span class="s">"pendientes"</span> },
+      { type = <span class="s">"apps"</span>, title = <span class="s">"a la mano"</span>, cols = 4, apps = {
+        <span class="s">"Chrome"</span>, <span class="s">"YouTube"</span>, <span class="s">"Maps"</span>, <span class="s">"Photos"</span>,
+        <span class="s">"Gmail"</span>, <span class="s">"Calendar"</span>, <span class="s">"Cámara"</span>, <span class="s">"Configuración"</span>,
+      } },
+    } },
+    { name = <span class="s">"2"</span>, panes = { { type = <span class="s">"wishes"</span>, title = <span class="s">"deseos"</span> } } },
+  },
+  gestures = { swipe_up = <span class="s">"search"</span>, double_tap = <span class="s">"lockscreen"</span> },
+}</code></pre>
+      <figcaption>Con este archivo sale la primera pantalla. La segunda es el buscador, que también hace cuentas.</figcaption>
+    </figure>
+    <div class="telefonos c5">
+      <a class="ventana" href="img/ktile-inicio.webp"><img src="img/ktile-inicio.webp" width="720" height="1592" loading="lazy" alt="Pantalla de inicio con un reloj grande, una lista de pendientes y ocho aplicaciones"></a>
+      <a class="ventana" href="img/ktile-buscador.webp"><img src="img/ktile-buscador.webp" width="720" height="1592" loading="lazy" alt="Buscador con «15% de 80.000» escrito y el resultado, 12.000"></a>
+    </div>
+  </div>
+  <ul class="puntos tres" role="list">
+    <li>Al guardar el archivo, la pantalla cambia sola. Si tiene un error, sigue con la última versión que funcionó.</li>
+    <li>También se puede ordenar con el dedo, y trae su propia pantalla de bloqueo.</li>
+    <li>No tiene permiso de internet.</li>
+  </ul>
+</section>
+
+<section class="proyecto" id="kash">
+  <header>
+    <h2>kash</h2>
+    <p class="resumen">Mis gastos e ingresos en el teléfono y en el PC. No hay cuenta, servidor ni internet: todo queda en mis equipos.</p>
+  </header>
+  <div class="dos">
+    <figure class="c8">
+      <a class="ventana" href="img/kash-pc.webp"><img src="img/kash-pc.webp" srcset="img/kash-pc-960.webp 960w, img/kash-pc.webp 1920w" sizes="(min-width: 78rem) 740px, (min-width: 48rem) 62vw, 94vw" width="1920" height="1200" loading="lazy" alt="Gráficas de kash en el computador: a dónde va lo que entra y cuánto va quedando en el mes"></a>
+      <figcaption>En el PC y en el teléfono es el mismo panel. Los números son inventados.</figcaption>
+    </figure>
+    <a class="ventana c4" href="img/kash-telefono.webp"><img src="img/kash-telefono.webp" width="780" height="1174" loading="lazy" alt="kash en el teléfono: hoy todavía puedes gastar $119.560"></a>
+  </div>
+  <div class="dos">
+    <div class="texto">
+      <p>Responde una sola pregunta: cuánto puedo gastar hoy. Resta los pagos fijos y el ahorro, y reparte lo que queda entre los días que faltan.</p>
+      <p>Anotar tiene que costar poco. En el teléfono, los avisos del banco se anotan solos; a mano, basta una línea.</p>
+    </div>
+    <table>
+      <caption>Una línea basta</caption>
+      <thead><tr><th scope="col">Escribo</th><th scope="col">Anota</th></tr></thead>
+      <tbody>
+        <tr><td>12500 empanadas</td><td>Un gasto de $12.500</td></tr>
+        <tr><td>8k bus #transporte</td><td>$8.000 en Transporte</td></tr>
+        <tr><td>+50000 venta</td><td>Un ingreso</td></tr>
+        <tr><td>300000 televisor 6 cuotas</td><td>Una compra a 6 cuotas</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="proyecto" id="kbot">
+  <header>
+    <h2>kbot</h2>
+    <p class="resumen">Un asistente que responde con mis notas de Obsidian. La inteligencia la pone Claude; yo puse las herramientas y los límites.</p>
+  </header>
+  <div class="dos">
+    <figure class="c7">
+<pre class="ajusta"><code><span class="p">❯</span> ¿qué me toca hoy?
+
+Entregable: Escribir el README del reloj (sin cumplir).
+
+Terminado:
+- Reloj: Brillo automático (video)
+<span class="c">[línea oculta: parece traer una clave o una IP]</span>
+
+Falta:
+- Tomar las fotos</code></pre>
+      <figcaption>Parte de lo que lee kbot para responder, con notas inventadas. Una traía una clave, y le llega oculta.</figcaption>
+    </figure>
+    <div class="texto c5">
+      <p>Le escribo desde el teléfono y sabe qué me toca hoy, qué terminé y qué sigue en cada proyecto.</p>
+      <h3>Lo que no puede hacer</h3>
+      <ul class="puntos" role="list">
+        <li>Usar la terminal, internet o los archivos del equipo.</li>
+        <li>Mover una idea sin que yo la apruebe.</li>
+        <li>Borrar algo de mis notas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="cierre">
+  <div>
+    <p>Estudio Ingeniería Electrónica en Colombia y trabajo desarrollando software para operadores de televisión e internet. Estos proyectos los hago en mi tiempo libre.</p>
+    <p>El código de dotfiles es abierto. El de los demás, por ahora, es privado.</p>
+    <p><a href="https://github.com/KegoCode">KegoCode en GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+/* Los colores y la letra son los de karch, ktile y kash. */
+
+@font-face { font-family: Caskaydia; src: url(letra/caskaydia-light.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Caskaydia; src: url(letra/caskaydia-regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Caskaydia; src: url(letra/caskaydia-bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  --fondo: #0b0e14;
+  --brillo: #14303e;
+  --panel: #111821;
+  --borde: #22303d;
+  --texto: #c8d3df;
+  --tenue: #8f9dae;
+  --cian: #33ccff;
+  --verde: #00ff99;
+  --degradado: linear-gradient(135deg, var(--cian), var(--verde));
+  --margen: clamp(1rem, 4vw, 3rem);
+  --barra: 3.25rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-padding-top: calc(var(--barra) + 1rem);
+  @media (prefers-reduced-motion: no-preference) { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Caskaydia, "Cascadia Mono", ui-monospace, Consolas, monospace;
+  font-size-adjust: from-font;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, pre, table { margin: 0; }
+h1, h2 { color: #fff; font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; }
+h3 { color: #fff; font-size: 1.0625rem; line-height: 1.4; text-wrap: balance; }
+p { max-width: 62ch; text-wrap: pretty; }
+img { display: block; width: 100%; height: auto; }
+a { color: var(--cian); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { color: var(--verde); }
+p > a:only-child { display: inline-block; padding-block: 0.3rem; }
+:where(a, pre):focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; border-radius: 4px; }
+
+.trazo { fill: none; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Portada: el menú de arranque de karch ---------- */
+
+.portada {
+  --tenue: #9cabbb; /* más claro que en el resto: aquí el fondo también lo es */
+  position: relative;
+  overflow: clip;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 3rem var(--margen);
+  background: radial-gradient(circle at 78% 62%, var(--brillo), var(--fondo) 62%);
+}
+.portada > * { width: 100%; max-width: 70rem; margin-inline: auto; }
+
+.portada .fondo-k {
+  position: absolute;
+  inset-block: 14%;
+  right: max(2rem, calc(50% - 38rem));
+  width: auto;
+  height: 72%;
+  margin: 0;
+  stroke: var(--verde);
+  opacity: 0.11;
+}
+
+.marca { position: relative; display: flex; align-items: center; gap: clamp(1rem, 3vw, 1.75rem); }
+.marca svg { flex: none; width: clamp(5rem, 14vw, 7.5rem); height: auto; }
+.marca h1 { font-size: clamp(2.125rem, 1.25rem + 4.4vw, 4rem); }
+
+.lema { position: relative; margin-top: 1.25rem; font-size: 1.0625rem; }
+
+.pregunta { position: relative; margin-top: 2.5rem; color: var(--tenue); font-size: 1.125rem; }
+.pregunta::before { content: "❯ " / ""; color: var(--verde); font-weight: 700; }
+.pregunta::after {
+  content: "" / "";
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 0.3em;
+  vertical-align: -0.22em;
+  background: var(--cian);
+  /* Se detiene a los cuatro parpadeos: nada se mueve sin fin al lado del texto */
+  @media (prefers-reduced-motion: no-preference) { animation: parpadeo 1.1s steps(1) 4; }
+}
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+.menu { position: relative; margin-top: 1rem; }
+.menu ul { margin: 0 0 0 -1rem; padding: 0; list-style: none; max-width: 52rem; }
+.menu a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  gap: 0 1.5rem;
+  align-items: baseline;
+  padding: 0.8rem 1.25rem 0.8rem 1rem;
+  border-radius: 8px;
+  color: var(--texto);
+  text-decoration: none;
+}
+.menu strong { font-weight: 400; font-size: 1.1875rem; }
+.menu span, .menu small { color: var(--tenue); font-size: 0.9375rem; }
+.menu small { color: var(--verde); }
+
+/* La opción elegida. Sin mouse ni teclado encima, es la primera, como en el arranque */
+.menu a:is(:hover, :focus-visible),
+.menu ul:not(:has(a:hover, a:focus-visible)) li:first-child a {
+  background: linear-gradient(90deg, #14303ecc, #1a4a5e99);
+  strong { color: #fff; }
+  span { color: var(--texto); }
+  &::before {
+    content: "" / "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--degradado);
+  }
+}
+
+.teclas { position: relative; margin-top: 1.5rem; color: var(--tenue); font-size: 0.875rem; visibility: hidden; }
+.menu:has(a:focus-visible) + .teclas { visibility: visible; }
+
+/* ---------- Barra: las pestañas de kash ---------- */
+
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+}
+.barra ul {
+  display: flex;
+  max-width: calc(70rem + 2 * var(--margen));
+  margin: 0 auto;
+  padding: 0 var(--margen);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.barra a {
+  display: flex;
+  align-items: center;
+  min-height: var(--barra);
+  padding-inline: clamp(0.4rem, 1.6vw, 1rem);
+  border-bottom: 3px solid transparent;
+  color: var(--tenue);
+  font-size: clamp(0.8125rem, 0.7rem + 0.5vw, 1rem);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.barra a:focus-visible { outline-offset: -4px; }
+.barra li:first-child a { padding-left: 0; }
+.barra svg { width: 1.1rem; height: auto; }
+.barra a:hover { color: var(--texto); }
+.barra a[aria-current] { color: var(--cian); border-image: linear-gradient(90deg, var(--cian), var(--verde)) 1; }
+.barra li:not(:first-child) a::before, h2::before { content: "/" / ""; }
+
+/* ---------- Proyectos ---------- */
+
+main { max-width: calc(70rem + 2 * var(--margen)); margin: 0 auto; padding: 0 var(--margen); }
+
+.proyecto { padding-block: clamp(4rem, 9vw, 7rem) 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 2.75rem); }
+.proyecto header { display: grid; gap: 1rem; }
+h2 { font-size: clamp(2.5rem, 1.75rem + 3.6vw, 4rem); }
+h2::before { color: var(--verde); }
+.resumen { color: #fff; font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem); max-width: 48ch; }
+
+.texto { display: grid; gap: 1rem; align-content: start; }
+.puntos { padding: 0; list-style: none; display: grid; gap: 0.75rem; max-width: 62ch; }
+.puntos li { padding-left: 2ch; text-indent: -2ch; text-wrap: pretty; }
+.puntos li::before { content: "❯ " / ""; color: var(--verde); }
+
+.dos { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 4vw, 3rem); align-items: start; }
+
+figcaption { margin-top: 0.75rem; color: var(--tenue); font-size: 0.875rem; max-width: 70ch; text-wrap: pretty; }
+
+/* Una captura es una ventana de Hyprland: la activa lleva el borde en degradado */
+.ventana {
+  display: block;
+  overflow: clip;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  background: var(--fondo);
+}
+.ventana:hover, .ventana:focus-visible, .mosaico:not(:has(.ventana:hover, .ventana:focus-visible)) .ventana:first-child {
+  border-color: transparent;
+  background: linear-gradient(var(--fondo), var(--fondo)) padding-box, var(--degradado) border-box;
+}
+
+.mosaico { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.mosaico .ventana:first-child { grid-column: 1 / -1; }
+
+pre {
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--panel);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  tab-size: 2;
+}
+pre code { font: inherit; }
+.ajusta { white-space: pre-wrap; }
+pre .s { color: var(--verde); }
+pre .c { color: var(--tenue); }
+pre .p { color: var(--cian); }
+
+.pasos { padding: 0; list-style: none; counter-reset: paso; display: grid; gap: 0.875rem; }
+.pasos li { counter-increment: paso; display: grid; grid-template-columns: 2ch 1fr; gap: 1.5ch; max-width: 62ch; }
+.pasos li::before { content: counter(paso); color: var(--cian); }
+
+.telefonos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+table { width: 100%; border-collapse: collapse; }
+caption { padding-bottom: 0.5rem; color: #fff; font-weight: 700; text-align: left; }
+th, td { padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--borde); text-align: left; vertical-align: top; }
+th { color: var(--tenue); font-weight: 400; font-size: 0.875rem; border-top: 0; }
+td:first-child { color: var(--cian); }
+
+/* ---------- Cierre ---------- */
+
+.cierre { margin-top: clamp(5rem, 11vw, 8rem); border-top: 1px solid var(--borde); }
+.cierre > div { max-width: calc(70rem + 2 * var(--margen)); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) var(--margen); display: grid; gap: 1rem; }
+
+/* Aquí el texto pasa por encima de la K */
+@media (max-width: 69.99rem) {
+  .portada .fondo-k { opacity: 0.06; }
+}
+
+@media (max-width: 47.99rem) {
+  .portada { padding-block: 2rem; }
+  .portada .fondo-k { inset-block: auto -4%; height: 58%; right: -22%; }
+  .menu ul { margin-inline: -0.75rem; }
+  .menu a { grid-template-columns: 1fr auto; padding: 0.6rem 0.75rem; }
+  .menu span { grid-row: 2; grid-column: 1 / -1; font-size: 0.875rem; line-height: 1.45; }
+  .teclas { display: none; }
+}
+
+@media (min-width: 48rem) {
+  .dos { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dos > * { grid-column: span 6; }
+  .dos > .c4 { grid-column: span 4; }
+  .dos > .c5 { grid-column: span 5; }
+  .dos > .c7 { grid-column: span 7; }
+  .dos > .c8 { grid-column: span 8; }
+  /* Ventana principal y dos apiladas. Los 31 px son el espacio y los bordes: así las dos columnas miden lo mismo de alto */
+  .mosaico { grid-template-columns: 1fr calc((100% - 31px) / 3); }
+  .mosaico .ventana:first-child { grid-column: 1; grid-row: 1 / 3; }
+  .tres { grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: none; }
+}
+
+@media (forced-colors: active) {
+  .menu a:is(:hover, :focus-visible) { outline: 2px solid Highlight; }
+  .barra a[aria-current] { border-image: none; border-bottom-color: Highlight; }
+}
