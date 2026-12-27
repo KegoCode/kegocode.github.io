@@ -2,7 +2,7 @@
 
 Las herramientas que construyo para usar todos los días: dotfiles, karch, ktile, kash y kbot.
 
-**[kegocode.github.io/portafolio](https://kegocode.github.io/portafolio/)**
+**[kegocode.github.io](https://kegocode.github.io/)**
 
 ![Portada del sitio, con el menú de los cinco proyectos](img/portada.png)
 
