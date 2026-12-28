@@ -1,0 +1,11 @@
+- No ejecutes ningún paso de compilación; el sitio no tiene dependencias que instalar.
+- Para probarlo, sirve la carpeta con `python -m http.server 8123` y abre `http://localhost:8123`.
+- Mantén `letra/LICENCIA-OFL.txt` junto a los archivos de la fuente.
+- Trata los gastos, tareas y notas de las capturas en `img/` como datos inventados.
+- No subas nada directo a `main`: lo que llega ahí se publica solo en kegocode.github.io. Cada cambio va en su rama (`feat/…`, `fix/…`, `chore/…` o `docs/…`) y con un PR: título en inglés, corto y en imperativo; descripción en español.
+- Une el PR solo cuando el usuario diga que sí en el chat, con `gh pr merge N --squash --match-head-commit <sha completo>`.
+- El repositorio, su historial y todos sus archivos son públicos. No incluyas claves, direcciones IP, correos, ni nombres o datos de clientes, tampoco en las capturas. Haz los commits con el correo noreply de GitHub.
+- No muestres proyectos de trabajo, de clientes ni académicos, ni enlaces a repositorios privados, sin el sí del usuario.
+- Escribe el sitio en español y no inventes datos, cifras ni experiencia: si falta algo, pregunta.
+- No cambies el nombre del repositorio: de él depende la dirección del sitio.
+- La letra de `letra/` solo trae los caracteres que usa el sitio. Si un texto nuevo necesita otro, hay que volver a generarla.
